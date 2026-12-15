@@ -5,6 +5,25 @@
 </p>
 
 
+## 🇨🇿 Česká verze: Ne jako služba
+
+Tohle je česká adaptace projektu [no-as-a-service](https://github.com/hotheadhacker/no-as-a-service). Hlášky nejsou překládané doslova. Jsou přebásněné tak, aby vtip fungoval i v češtině. Ty, které stojí na anglické slovní hříčce, v české sadě chybí a zůstávají v původní anglické sadě. Navíc přibyly původní české hlášky: úřady, hospoda, chalupa a IT podpora ve stylu starého dobrého Lamer.cz.
+
+```http
+GET https://miroslavkral.eu/ne            # česká hláška
+GET https://miroslavkral.eu/ne?lang=en    # původní anglická hláška
+GET /no                                   # anglicky, stejně jako upstream
+GET /no?lang=cs                           # česky i na původní adrese
+```
+
+```json
+{ "reason": "Až naprší a uschne." }
+```
+
+Hlášky jsou v souborech `reasons.cs.json` (česky) a `reasons.json` (anglicky, beze změn z upstreamu). Kontrolu dat spustíš přes `npm test`. Neznámá hodnota `lang` se ignoruje a platí výchozí jazyk adresy.
+
+---
+
 Ever needed a graceful way to say “no”?  
 This tiny API returns random, generic, creative, and sometimes hilarious rejection reasons — perfectly suited for any scenario: personal, professional, student life, dev life, or just because.
 
