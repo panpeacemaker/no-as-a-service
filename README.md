@@ -1,218 +1,159 @@
-# ❌ No-as-a-Service
+# ❌ Ne jako služba
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/hotheadhacker/no-as-a-service/main/assets/imgs/naas-with-no-logo-bunny.png" width="800" alt="No-as-a-Service Banner" width="70%"/>
+  <img src="assets/imgs/naas-with-no-logo-bunny.png" alt="No-as-a-Service Banner" width="70%"/>
 </p>
 
+Potřebuješ slušně, vtipně nebo aspoň elegantně říct „ne“? Tohle malé API ti na každý dotaz vrátí náhodnou odmítavou hlášku. Hodí se do botů, aplikací, automatických odpovědí, Slacku nebo všude tam, kde je potřeba odmítnout s grácií.
 
-## 🇨🇿 Česká verze: Ne jako služba
+Jde o českou adaptaci projektu [no-as-a-service](https://github.com/hotheadhacker/no-as-a-service) od [hotheadhacker](https://github.com/hotheadhacker).
 
-Tohle je česká adaptace projektu [no-as-a-service](https://github.com/hotheadhacker/no-as-a-service). Hlášky nejsou překládané doslova. Jsou přebásněné tak, aby vtip fungoval i v češtině. Ty, které stojí na anglické slovní hříčce, v české sadě chybí a zůstávají v původní anglické sadě. Navíc přibyly původní české hlášky: úřady, hospoda, chalupa a IT podpora ve stylu starého dobrého Lamer.cz.
+---
+
+## 🇨🇿 Co je jinak než v originálu
+
+- **Hlášky nejsou přeložené doslova.** Jsou přebásněné tak, aby vtip fungoval i v češtině. Ty, které stojí na anglické slovní hříčce, v české sadě chybí a zůstávají v původní anglické sadě.
+- **Přibyly původní české hlášky:** úřady, hospoda, chalupa a IT podpora ve stylu starého dobrého Lamer.cz.
+- **Nová adresa `/ne`** odpovídá česky. Původní `/no` odpovídá anglicky jako upstream. Parametr `?lang=cs` nebo `?lang=en` výchozí jazyk přepne.
+- **Rate limit nejde obejít** podvrženou hlavičkou `X-Forwarded-For`. Služba věří jen reverzní proxy na stejném stroji.
+
+---
+
+## 🚀 Použití
+
+Veřejná instance:
+
+```
+https://miroslavkral.eu/ne
+```
+
+**Metoda:** `GET`  
+**Rate limit:** `120 požadavků za minutu na IP`
+
+### 🔄 Ukázkový požadavek
 
 ```http
 GET https://miroslavkral.eu/ne            # česká hláška
 GET https://miroslavkral.eu/ne?lang=en    # původní anglická hláška
-GET /no                                   # anglicky, stejně jako upstream
-GET /no?lang=cs                           # česky i na původní adrese
 ```
 
-```json
-{ "reason": "Až naprší a uschne." }
-```
+### ✅ Ukázková odpověď
 
-Hlášky jsou v souborech `reasons.cs.json` (česky) a `reasons.json` (anglicky, beze změn z upstreamu). Kontrolu dat spustíš přes `npm test`. Neznámá hodnota `lang` se ignoruje a platí výchozí jazyk adresy.
-
----
-
-Ever needed a graceful way to say “no”?  
-This tiny API returns random, generic, creative, and sometimes hilarious rejection reasons — perfectly suited for any scenario: personal, professional, student life, dev life, or just because.
-
-Built for humans, excuses, and humor.
-
-<!-- GitAds Sponsorship Badge -->
-<p align="center">
-  <a href="https://docs.gitads.dev/">
-    <img src="https://gitads.dev/assets/images/sponsor/camos/camo-3.png" alt="Sponsored by GitAds" />
-  </a>
-</p>
-
-<p align="center">
-  This project is <strong>sponsored by <a href="https://docs.gitads.dev/docs/getting-started/publishers">GitAds</a></strong>.<br>
-  You can get your GitHub repository sponsored too — <a href="https://docs.gitads.dev/docs/getting-started/publishers">create your account now</a>.
-</p>
-
----
-
-## 🚀 API Usage
-
-**Base URL**
-```
-https://naas.isalman.dev/no
-```
-
-**Method:** `GET`  
-**Rate Limit:** `120 requests per minute per IP`
-
-### 🔄 Example Request
-```http
-GET /no
-```
-
-### ✅ Example Response
 ```json
 {
-  "reason": "This feels like something Future Me would yell at Present Me for agreeing to."
+  "reason": "Až naprší a uschne."
 }
 ```
 
-Use it in apps, bots, landing pages, Slack integrations, rejection letters, or wherever you need a polite (or witty) no.
+Neznámá hodnota `lang` se ignoruje a platí výchozí jazyk adresy. Původní anglickou instanci provozuje autor originálu na `https://naas.isalman.dev/no`.
 
 ---
 
-## 🛠️ Self-Hosting
+## 🛠️ Vlastní instance
 
-Want to run it yourself? It’s lightweight and simple.
+### 1. Naklonuj repozitář
 
-### 1. Clone this repository
 ```bash
-git clone https://github.com/hotheadhacker/no-as-a-service.git
+git clone https://github.com/panpeacemaker/no-as-a-service.git
 cd no-as-a-service
 ```
 
-### 2. Install dependencies
+### 2. Nainstaluj závislosti
+
 ```bash
 npm install
 ```
 
-### 3. Start the server
+### 3. Spusť server
+
 ```bash
 npm start
 ```
 
-The API will be live at:
-```
-http://localhost:3000/no
+API pak běží na těchto adresách:
+
+```http
+GET http://localhost:3000/ne           # česky
+GET http://localhost:3000/ne?lang=en   # anglicky
+GET http://localhost:3000/no           # anglicky, stejně jako upstream
+GET http://localhost:3000/no?lang=cs   # česky i na původní adrese
 ```
 
-You can also change the port using an environment variable:
+### Proměnné prostředí
+
+| Proměnná | Výchozí hodnota | Význam |
+|---|---|---|
+| `PORT` | `3000` | Port, na kterém server poslouchá. |
+| `HOST` | všechna rozhraní | Adresa, na které server poslouchá. S `HOST=127.0.0.1` je služba dostupná jen přes lokální reverzní proxy. |
+| `TRUST_PROXY` | `loopback` | Nastavení `trust proxy` v Expressu. Určuje, které proxy smí poslat skutečnou IP klienta v `X-Forwarded-For`. |
+
 ```bash
 PORT=5000 npm start
 ```
 
+### Za reverzní proxy
+
+Pokud chceš API vystavit pod cestou existujícího webu, spusť ho s `HOST=127.0.0.1` a přesměruj na něj jen přesnou cestu. Příklad pro Apache s `mod_proxy_http`:
+
+```apache
+ProxyPassMatch "^/(ne)$" "http://127.0.0.1:3000/$1"
+```
+
+Skupina `(ne)` a `$1` jsou nutné. Bez nich Apache připojí cestu požadavku k cílové adrese a server dostane `/ne/ne`.
+
+### Kontrola dat
+
+```bash
+npm test
+```
+
+Test ověří, že oba seznamy hlášek jsou neprázdná JSON pole neprázdných textů. U české sady navíc kontroluje, že se žádná hláška neopakuje. Anglická sada zůstává beze změn z originálu, včetně několika opakovaných řádků.
+
 ---
 
-## 📁 Project Structure
+## 📁 Struktura projektu
 
 ```
-no-as-service/
+no-as-a-service/
 ├── index.js            # Express API
-├── reasons.json        # 1000+ universal rejection reasons
+├── reasons.cs.json     # přes 1100 českých hlášek
+├── reasons.json        # přes 1000 anglických hlášek z originálu, beze změn
+├── test.js             # kontrola obou seznamů (npm test)
 ├── package.json
-├── .devcontainer.json  # VS Code / Github devcontainer setup
+├── Dockerfile
+├── .devcontainer.json  # devcontainer pro VS Code a GitHub Codespaces
 └── README.md
-```
-
----
-
-## 📦 package.json
-
-For reference, here’s the package config:
-
-```json
-{
-  "name": "no-as-service",
-  "version": "1.0.0",
-  "description": "A lightweight API that returns random rejection or no reasons.",
-  "main": "index.js",
-  "scripts": {
-    "start": "node index.js"
-  },
-  "author": "hotheadhacker",
-  "license": "MIT",
-  "dependencies": {
-    "express": "^4.18.2",
-    "express-rate-limit": "^7.0.0"
-  }
-}
 ```
 
 ---
 
 ## ⚓ Devcontainer
 
-If you open this repo in Github Codespaces, it will automatically use `.devcontainer.json` to set up your environment.  If you open it in VSCode, it will ask you if you want to reopen it in a container.
-
----
-## Projects Using No-as-a-Service
-
-Here are some projects and websites that creatively integrate [no-as-a-service](https://naas.isalman.dev/no) to deliver humorous or programmatic "no" responses:
-
-1. **[no-as-a-service-rust](https://github.com/ZAZPRO/no-as-a-service-rust)**  
-   Rust implementation of this project.
-
-2. **[CSG Admins](https://csg-admins.de)**  
-   A system administration and gaming service hub using no-as-a-service to provide playful negative responses across some admin panels and commands.
-
-3. **[FunnyAnswers - /no endpoint](https://www.funnyanswers.lol/no)**  
-   A humor-focused API playground that includes a mirror or wrapper for no-as-a-service, perfect for developers exploring fun HTTP-based responses.
-
-4. **[Gerador de Frases Aleatórias (pt-BR)](https://github.com/timeuz/frases-aleatorias)**
-   Uma reinterpretação em Python com frases em português, frontend e novas categorias.
-
-5. **[NoAsAnApp](https://github.com/omar-jarid/NoAsAnApp)**  
-   A simple native Android app calling no-as-a-service to provide negative responses.
-
-6. **[FunnyReasons](https://github.com/amitbiswal007/FunnyReasons)**  
-   A simple Web app using `no-as-a-service` to provide funny reasons to say No.
-
-7. **[How About No?](https://github.com/lloyd094/How-About-No-)**
-   A basic GUI using no-as-a-service as the backend. Built with docker in mind.
-   
-8. **[no-as-a-service-asp](https://github.com/sapph42/no-as-a-service)**  
-   A straight-forward implementation of NaaS in ASP.NET Core
-   
-9. **[No as a Service - Raycast Extension](https://www.raycast.com/nedini/no-as-a-service)**  
-   Get a random No from within Raycast. Just install the extension from the Raycast store, open Raycast, then type in 'Random No'. Raycast extension: [No as a Service](https://www.raycast.com/nedini/no-as-a-service).
-10. **[Nopeify]([https://github.com/omar-jarid/NoAsAnApp](https://apps.apple.com/us/app/nopeify/id6757724453))**  
-   A simple native iOS app calling no-as-a-service to provide negative responses.
-
-11. **[No-as-a-Service - Slack App](https://github.com/pro100svitlo/no-as-a-service-slack-app)**  
-   Get a random `No` from within Slack. [Install](https://slack.com/oauth/v2/authorize?client_id=2550998207090.10222067205218&scope=commands,chat:write&user_scope=) the app to your workspace and then use the `/no` command to get a random response. 
-
-12. **[No-as-a-Service - Signal Bot](https://github.com/samtate/signal-no-as-a-service-bot)**  
-    Get a random `No` from within Signal. Deploy the Docker container, link your Signal account, and use the `/no` command to get a random response.
-
-13. **[No-as-a-Service GNOME Search](https://extensions.gnome.org/extension/9186/naas-gnome-search/)**
-   GNOME search provider for the No-as-a-Service API. Type 'no' to get a random excuse. Click or press Enter to copy to clipboard.
-
-14. **[Nope App](https://github.com/foss-nope/apple-nope) for iPhone and iPad. Available on [AppStore](https://apps.apple.com/app/id6759522055) **  
-    Simple OpenSource iOS app inspired by this service to find and curate reasons to say no!
-
-15. **[No MCP](https://github.com/clafoutis42/no-mcp)**  
-    Perfect for when you want your AI to be consistently negative or just want to add some humor to your MCP setup.
-
-16. **[Your Project Here?](https://github.com/YOUR_REPO)**
-   If you're using no-as-a-service in your project, open a pull request to be featured here!
+Když repozitář otevřeš v GitHub Codespaces, prostředí se nastaví automaticky podle `.devcontainer.json`. VS Code se při otevření zeptá, jestli ho chceš znovu otevřít v kontejneru.
 
 ---
 
-> Want to use no-as-a-service in your own project? Check out the usage section in this README and start returning **"no"** like a pro.
----
+## 🧩 Projekty, které používají No-as-a-Service
 
-## 👤 Author
-
-Created with creative stubbornness by [hotheadhacker](https://github.com/hotheadhacker)
+Seznam aplikací, botů a rozšíření postavených na původním anglickém API najdeš v [README původního projektu](https://github.com/hotheadhacker/no-as-a-service#projects-using-no-as-a-service). Svůj projekt tam můžeš přidat přes pull request.
 
 ---
 
-## 📄 License
+## 👤 Autoři
 
-MIT — do whatever, just don’t say yes when you should say no.
+- Původní projekt vytvořil s tvůrčí tvrdohlavostí [hotheadhacker](https://github.com/hotheadhacker).
+- Českou adaptaci připravil Miroslav Král ([panpeacemaker](https://github.com/panpeacemaker)).
 
 ---
 
-## 🐧 Testimonials
+## 📄 Licence
 
-> "I tried to integrate No-as-a-Service into the Linux kernel to reject bad patches automatically, but it started rejecting my own commits. 10/10, absolutely ruthless."
-> 
-> — **Linus Torvalds** (probably)
+MIT, stejně jako originál. Dělej si s tím, co chceš, jen neříkej „ano“, když máš říct „ne“.
+
+---
+
+## 🐧 Reference
+
+> „Zkusil jsem No-as-a-Service zapojit do linuxového jádra, aby automaticky odmítalo špatné patche. Jenže začalo odmítat i moje vlastní commity. 10/10, naprosto nemilosrdné.“
+>
+> — **Linus Torvalds** (asi)
