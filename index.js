@@ -5,7 +5,7 @@ const fs = require('fs');
 
 const app = express();
 app.use(cors());
-// Trust only a reverse proxy on the same host (Apache on black). With `true`
+// Trust only a reverse proxy on the same host (e.g. Apache or nginx). With `true`
 // any client could spoof X-Forwarded-For and dodge the rate limit.
 app.set('trust proxy', process.env.TRUST_PROXY || 'loopback');
 const PORT = process.env.PORT || 3000;
