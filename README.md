@@ -12,7 +12,7 @@ Jde o českou adaptaci projektu [no-as-a-service](https://github.com/hotheadhack
 
 ## 🇨🇿 Co je jinak než v originálu
 
-- **Hlášky jsme přeložili volně,** aby vtip fungoval i v češtině. Ty, které stojí na anglické slovní hříčce, najdeš jen v původní anglické sadě.
+- **Hlášky jsem přeložil volně,** aby vtip fungoval i v češtině. Ty, které stojí na anglické slovní hříčce, najdeš jen v původní anglické sadě.
 - **Přibyly nové české hlášky:** úřady, hospoda, chalupa a IT podpora ve stylu starého dobrého Lamer.cz.
 - **Nová adresa `/ne`** odpovídá česky. Původní `/no` odpovídá anglicky jako originál. Parametr `?lang=cs` nebo `?lang=en` přebije výchozí jazyk adresy.
 - **Rate limit nejde obejít** podvrženou hlavičkou `X-Forwarded-For`. Ve výchozím nastavení služba věří jen proxy na adrese loopback.
